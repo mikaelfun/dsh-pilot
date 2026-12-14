@@ -1,6 +1,6 @@
 {
   "name": "@mikaelfun/dsh-pilot-bridge",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "DSH Pilot: pair the Harmony DSH Pilot app and use this DeepSeek Harness from your phone over HTTPS/WSS.",
   "license": "MIT",
   "author": "mikaelfun",
@@ -33,6 +33,9 @@
     "./client": "./client.js",
     "./locale/*.json": "./locale/*.json",
     "./icon": "./icon.svg"
+  },
+  "scripts": {
+    "test": "node --test *.test.mjs"
   },
   "files": [
     "index.mjs",
