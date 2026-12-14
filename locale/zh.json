@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DSH Pilot",
+    "description": "鸿蒙 App「DSH Pilot」的电脑端插件：手机扫码配对后，通过 HTTPS/WSS（固定证书）直接使用这台 DSH。每台手机有独立凭证，可在「设置 > DSH Pilot 手机端」随时撤销。默认只监听 127.0.0.1:3083；要让局域网手机连接，需在插件配置里把 host 设为 0.0.0.0 并放行防火墙。除可选的华为推送（在配置 push.serviceAccount 后，任务需要处理或完成时经 Push Kit 通知手机）外，不连接任何云服务。"
+  }
+}

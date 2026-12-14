@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DSH Pilot",
+    "description": "Desktop side of the Harmony DSH Pilot app: pair a phone by QR code and let it use this DSH directly over HTTPS/WSS with a pinned certificate. Each phone gets its own credential that you can revoke under Settings > DSH Pilot mobile. Listens on 127.0.0.1:3083 unless the row config sets host 0.0.0.0; LAN access also needs a firewall rule. Apart from optional Huawei Push (enabled by push.serviceAccount; notifies the phone when a task needs you or finishes), no cloud service is contacted."
+  }
+}

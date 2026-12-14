@@ -1,0 +1,71 @@
+{
+  "name": "@mikaelfun/dsh-pilot-bridge",
+  "version": "0.2.1",
+  "description": "DSH Pilot: pair the Harmony DSH Pilot app and use this DeepSeek Harness from your phone over HTTPS/WSS.",
+  "license": "MIT",
+  "author": "mikaelfun",
+  "homepage": "https://github.com/mikaelfun/dsh-pilot#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mikaelfun/dsh-pilot.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mikaelfun/dsh-pilot/issues",
+    "email": "604662091@qq.com"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "harmonyos",
+    "mobile",
+    "remote"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./index.mjs",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.mjs",
+    "client.js",
+    "host-preview.mjs",
+    "listener.mjs",
+    "mux-preview.mjs",
+    "native-preview.mjs",
+    "pairing.mjs",
+    "device-peers.mjs",
+    "device-store.mjs",
+    "dir-list.mjs",
+    "tls-cert.mjs",
+    "ws-lite.mjs",
+    "qr.mjs",
+    "hw-push.mjs",
+    "notifier.mjs",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  }
+}

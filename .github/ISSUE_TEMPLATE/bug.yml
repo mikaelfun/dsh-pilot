@@ -1,0 +1,37 @@
+name: 问题反馈
+description: App 或插件用起来不对、报错、连不上
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        省事的做法：在手机 DSH Pilot 的「设置 → 关于 → 意见反馈」里选「通过电脑上的 DSH 整理反馈」，DSH 会帮你把下面这些都填好。
+        提交前请去掉路径里的用户名、内网 IP、token 等隐私信息。
+  - type: textarea
+    id: what
+    attributes:
+      label: 遇到了什么问题
+      description: 做了什么操作，期望看到什么，实际看到什么
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 打开…
+        2. 点…
+        3. 看到…
+  - type: textarea
+    id: env
+    attributes:
+      label: 环境
+      description: App 版本、HarmonyOS 版本和机型；DSH 版本、插件版本、电脑系统（Windows / macOS / Linux / NAS Docker）；连接方式（局域网 / 异地组网）
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 报错信息或日志
+      description: App 上显示的报错原文、插件日志的相关片段（已去掉隐私信息）
+      render: text

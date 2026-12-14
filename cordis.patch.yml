@@ -1,0 +1,9 @@
+# Listens on 127.0.0.1:3083 by default (reachable from the Harmony emulator as 10.0.2.2).
+# To allow phones on the LAN, set this row's config, for example:
+#   config: { host: 0.0.0.0, port: 3083, advertise: [192.168.1.10] }
+# `advertise` limits the addresses put in the pairing QR code (default: every interface).
+# Also allow TCP 3083 from the home subnet in the OS firewall.
+- insert:
+    - id: dsh-pilot-bridge
+      name: '@mikaelfun/dsh-pilot-bridge'
+      config: {}
