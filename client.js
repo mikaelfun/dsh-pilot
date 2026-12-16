@@ -1,5 +1,6 @@
 window.__ModuleLoader__.load({
-  id: 'dsh-pilot-bridge',
+  // Must equal the package name: DSH 0.3 checks that the module registers under it.
+  id: '@mikaelfun/dsh-pilot-bridge',
   factory(require) {
     const React = require('react')
     const h = React.createElement
