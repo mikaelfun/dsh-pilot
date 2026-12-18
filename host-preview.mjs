@@ -2,19 +2,19 @@
 // The transport (listener.mjs) is responsible for TLS; management methods are Host-only.
 import { Pairing } from './pairing.mjs'
 import { DevicePeers } from './device-peers.mjs'
-import { APP_RPC, createNativePreview } from './native-preview.mjs'
+import { APP_RPC, READ_ONLY, createNativePreview } from './native-preview.mjs'
 
 const streamEndpoints = new Set(['$events', 'session/follow', 'workspace/follow'])
 const bearerPattern = /^Bearer ([0-9a-f-]{36})\.([A-Za-z0-9_-]{43})$/u
 
-export function createHostPreview({ connection, gateway, store, binaryUpload = false, full = false, name = 'DSH' }) {
+export function createHostPreview({ connection, gateway, store, binaryUpload = false, full = false, name = 'DSH', fileAccess }) {
   const pairing = new Pairing(store)
   const peers = new DevicePeers(pairing, store, () => connection.createPeer({
     principal: { kind: 'owner' }, interactions: 'answer',
   }))
   const dispatch = full
-    ? createNativePreview(connection, { binaryUpload: true, endpoints: APP_RPC, files: true })
-    : createNativePreview(connection, { binaryUpload, endpoints: new Set(['session/list', 'session/events', 'session/projections', 'session/modelCatalog', '$events/result']) })
+    ? createNativePreview(connection, { binaryUpload: true, endpoints: APP_RPC, files: true, fileAccess })
+    : createNativePreview(connection, { binaryUpload, endpoints: new Set([...READ_ONLY, '$events/result']) })
   let closing = false
   const admit = credential => {
     const match = typeof credential === 'string' && bearerPattern.exec(credential)

@@ -93,7 +93,11 @@ export function apply(ctx, config = {}, runtime = { loadCredentialKey, lanAddres
       : bound
     const advertise = [...new Set(chosen)].filter(Boolean)
     state.tls = await loadTls(ctx.credentials, credentialKey(STORE_SCOPE, 'tls'), [...new Set(['127.0.0.1', '10.0.2.2', ...lan, ...advertise])], [...new Set(['127.0.0.1', ...advertise])])
-    state.host = createHostPreview({ connection: ctx.connection, gateway: ctx.typertGateway, store, full: true, name: cfg.name ?? hostname() })
+    // Keep these dependencies optional for older profiles, and honor the same size policy as DSH's /api/file.
+    state.host = createHostPreview({
+      connection: ctx.connection, gateway: ctx.typertGateway, store, full: true, name: cfg.name ?? hostname(),
+      fileAccess: () => ({ fs: ctx.get?.('fs'), maxBytes: ctx.get?.('attachments')?.imageLimits?.maxImageBytes }),
+    })
     state.store = store
     state.push = await setupPush(ctx, { ...(cfg.push ?? {}), hostId: fingerprint(state.tls.certPem) }, store, credentialKey)
     state.transport = await startListener({
