@@ -6,7 +6,7 @@ import { isAbsolute } from 'node:path'
 
 // models/catalog is the DSH 0.3 model list; session/modelCatalog is the 0.2 name the app falls back to.
 export const APP_RPC = new Set([
-  'session/list', 'session/events', 'session/projections', 'session/modelCatalog', 'models/catalog',
+  'session/list', 'session/events', 'session/projections', 'session/state', 'session/modelCatalog', 'models/catalog',
   'session/prompt', 'session/cancel', 'session/selectModel', 'session/rename',
   'session/create', 'session/attachment', 'session/updateQueue', 'session/fork',
   'commands/execute', 'commands/list',
@@ -20,7 +20,7 @@ export const APP_RPC = new Set([
 ])
 // settings/mutate may only touch these namespaces (new-session defaults the app edits).
 export const APP_SETTINGS_NS = new Set(['permission'])
-export const READ_ONLY = new Set(['session/list', 'session/events', 'session/projections', 'session/modelCatalog', 'models/catalog'])
+export const READ_ONLY = new Set(['session/list', 'session/events', 'session/projections', 'session/state', 'session/modelCatalog', 'models/catalog'])
 const uploadPath = '/api/session/uploadFileBinary'
 const uploadKeys = new Set(['sessionId', 'name', 'mediaType'])
 
