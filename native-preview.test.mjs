@@ -84,6 +84,21 @@ test('DSH 0.3 model catalog is reachable next to the 0.2 name', async () => {
   assert.equal(calls.length, 1)
 })
 
+test('mobile parity endpoints are app-only and do not widen read-only mode', async () => {
+  const added = [
+    'session/search', 'job/kill', 'subagents/prompt', 'subagents/interruptByUser',
+    'schedule/list', 'schedule/view', 'schedule/history', 'schedule/edit', 'schedule/run',
+    'messageFeedback/list', 'messageFeedback/put', 'messageFeedback/delete',
+  ]
+  for (const endpoint of added) {
+    assert.ok(APP_RPC.has(endpoint), endpoint)
+    assert.ok(!READ_ONLY.has(endpoint), endpoint)
+  }
+  for (const endpoint of ['schedule/create', 'schedule/catalog', 'subagents/selectModelByUser', 'sidechat/fork']) {
+    assert.ok(!APP_RPC.has(endpoint), endpoint)
+  }
+})
+
 // A filesystem service whose stat reports a new version every call, like a file inside
 // Electron's app.asar (a fresh inode per stat). DSH's own /api/file redirects forever on it.
 function asarFs(files) {

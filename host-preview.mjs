@@ -4,7 +4,7 @@ import { Pairing } from './pairing.mjs'
 import { DevicePeers } from './device-peers.mjs'
 import { APP_RPC, READ_ONLY, createNativePreview } from './native-preview.mjs'
 
-const streamEndpoints = new Set(['$events', 'session/follow', 'workspace/follow'])
+const streamEndpoints = new Set(['$events', 'session/follow', 'workspace/follow', 'job/list', 'job/follow'])
 const bearerPattern = /^Bearer ([0-9a-f-]{36})\.([A-Za-z0-9_-]{43})$/u
 
 export function createHostPreview({ connection, gateway, store, binaryUpload = false, full = false, name = 'DSH', fileAccess }) {
