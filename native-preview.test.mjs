@@ -88,13 +88,14 @@ test('mobile parity endpoints are app-only and do not widen read-only mode', asy
   const added = [
     'session/search', 'job/kill', 'subagents/prompt', 'subagents/interruptByUser',
     'schedule/list', 'schedule/view', 'schedule/history', 'schedule/edit', 'schedule/run',
-    'messageFeedback/list', 'messageFeedback/put', 'messageFeedback/delete',
+    'messageFeedback/list',
   ]
   for (const endpoint of added) {
     assert.ok(APP_RPC.has(endpoint), endpoint)
     assert.ok(!READ_ONLY.has(endpoint), endpoint)
   }
-  for (const endpoint of ['schedule/create', 'schedule/catalog', 'subagents/selectModelByUser', 'sidechat/fork']) {
+  for (const endpoint of ['schedule/create', 'schedule/catalog', 'subagents/selectModelByUser', 'sidechat/fork',
+    'messageFeedback/put', 'messageFeedback/delete']) {
     assert.ok(!APP_RPC.has(endpoint), endpoint)
   }
 })

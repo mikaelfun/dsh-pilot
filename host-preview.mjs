@@ -4,7 +4,8 @@ import { Pairing } from './pairing.mjs'
 import { DevicePeers } from './device-peers.mjs'
 import { APP_RPC, READ_ONLY, createNativePreview } from './native-preview.mjs'
 
-const streamEndpoints = new Set(['$events', 'session/follow', 'workspace/follow', 'job/list', 'job/follow'])
+const streamEndpoints = new Set(['$events', 'session/follow', 'workspace/follow'])
+const appStreamEndpoints = new Set([...streamEndpoints, 'job/list', 'job/follow'])
 const bearerPattern = /^Bearer ([0-9a-f-]{36})\.([A-Za-z0-9_-]{43})$/u
 
 export function createHostPreview({ connection, gateway, store, binaryUpload = false, full = false, name = 'DSH', fileAccess }) {
@@ -15,6 +16,7 @@ export function createHostPreview({ connection, gateway, store, binaryUpload = f
   const dispatch = full
     ? createNativePreview(connection, { binaryUpload: true, endpoints: APP_RPC, files: true, fileAccess })
     : createNativePreview(connection, { binaryUpload, endpoints: new Set([...READ_ONLY, '$events/result']) })
+  const allowedStreams = full ? appStreamEndpoints : streamEndpoints
   let closing = false
   const admit = credential => {
     const match = typeof credential === 'string' && bearerPattern.exec(credential)
@@ -47,7 +49,7 @@ export function createHostPreview({ connection, gateway, store, binaryUpload = f
       return peer && !peer.signal.aborted ? peer.signal : null
     },
     async open(authorization, endpoint, payload, signal) {
-      if (!streamEndpoints.has(endpoint)) return { status: 404 }
+      if (!allowedStreams.has(endpoint)) return { status: 404 }
       const peer = await admit(authorization)
       if (!peer || peer.signal.aborted) return { status: 401 }
       const lifetime = AbortSignal.any([signal, peer.signal])

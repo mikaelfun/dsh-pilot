@@ -19,7 +19,8 @@ export const APP_RPC = new Set([
   'job/kill',
   'subagents/prompt', 'subagents/interruptByUser',
   'schedule/list', 'schedule/view', 'schedule/history', 'schedule/edit', 'schedule/run',
-  'messageFeedback/list', 'messageFeedback/put', 'messageFeedback/delete',
+  // Feedback mutations can authorize uploading the conversation on the host. Mirror only.
+  'messageFeedback/list',
   'settings/mutate',
   '$events/result',
 ])
